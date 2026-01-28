@@ -1,0 +1,92 @@
+package codingchallenge;
+import java.util.Scanner;
+public class bankaccount {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		Scanner s=new Scanner(System.in);
+		System.out.println("enter the account number :");
+		double accountNo=s.nextDouble();
+		System.out.println("enter the name           :");
+		String name=s.next();
+		System.out.println("enter the balance        :");
+		double balance=s.nextDouble();
+		Abankaccount account=new Abankaccount(accountNo,name,balance);
+	//account.deposit();
+	//account.withdraw();
+	//account.displayaccountinfo();
+		int choice;
+		do {
+			System.out.println("\n1.deposit");
+			System.out.println("\n2.withdraw");
+			System.out.println("\n3.account info");
+			System.out.println("\n4.exit");
+			System.out.println("\n enter your choice");
+			choice=s.nextInt();
+			switch(choice) {
+			case 1:
+			    System.out.println("enter the amount of deposit:");
+			    double dep=s.nextDouble();
+			    account.deposit(dep);
+			break;
+			case 2:
+				System.out.println("enter the amount of deposit:");
+				double wit=s.nextDouble();
+				account.withdraw(wit);
+				break;
+			case 3:
+				System.out.println("display account imfo");
+				//account.displayaccountinfo();
+				break;
+			case 4:
+				System.out.println("thankyou for using the bank system");
+				break;
+				default:
+					System.out.println("invalid choice.try again");
+			
+			}	}
+			while(choice!=4);
+			s.close();
+		
+		
+	}}
+
+
+//class account extends bankaccount
+//{	
+class  Abankaccount{
+	
+double accountNo;
+String name;
+ double balance;
+
+Abankaccount(double accountNo,String name,double balance){
+	
+accountNo=accountNo;
+name=name;
+balance=balance;}//super(accountNo,name,balance);
+//}
+	
+	public void deposit(double amount) {
+
+			if(amount>0) {
+				balance+=amount;
+				System.out.println("successfully deposited");
+				
+			}else
+			{
+				System.out.println("invalid amount");
+				
+			}
+		}
+		public void withdraw(double amount) {
+			if((amount>0) &&(amount<=balance)) {
+				System.out.println("successfully withdrawn");
+				
+			}else {
+				System.out.println("insufficient balance");
+			}
+		}
+public void displayaccountinfo(double accountNo,String name,double balance) {
+	System.out.println("\naccount number:"+accountNo+"\nname:"+name+"\nbalance:"+balance);
+}}
