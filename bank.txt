@@ -3,7 +3,7 @@ import java.util.Scanner;
 public class bankaccount {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
+		
 		Scanner s=new Scanner(System.in);
 		System.out.println("enter the account number :");
 		double accountNo=s.nextDouble();
@@ -12,9 +12,7 @@ public class bankaccount {
 		System.out.println("enter the balance        :");
 		double balance=s.nextDouble();
 		Abankaccount account=new Abankaccount(accountNo,name,balance);
-	//account.deposit();
-	//account.withdraw();
-	//account.displayaccountinfo();
+	
 		int choice;
 		do {
 			System.out.println("\n1.deposit");
@@ -52,7 +50,6 @@ public class bankaccount {
 	}}
 
 
-//class account extends bankaccount
 //{	
 class  Abankaccount{
 	
